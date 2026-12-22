@@ -35,7 +35,7 @@ Upstream ports were coded strictly against **Vulkan 1.3**, relying heavily on mo
 * **Tested on Legacy Hardware**: Verified on NVIDIA Quadro K4200 (Kepler 4 GB, Driver 475.14) and AMD FirePro M6100 (GCN 1.0 2 GB, Driver 2.0.179 / Adrenalin 21.5).
 * **Low-End VRAM Anti-Thrashing (Working Set Protection)**: Completely prevents the 30+ texture evictions/sec stutter on 2 GB / 4 GB VRAM cards when turning the camera, without degrading texture resolution.
 * **Clustered Light Grid Resolution Matching**: Dynamically scales the 3D lighting grid compute passes to the active render resolution, saving 10%–18% GPU time in Yharnam with zero visual degradation.
-* **Zero Bloat & Simple 1-Click Launch**: Includes clean Windows native executables (`Bloodborne.exe`, `Bloodborne Launcher.exe`, `Play Bloodborne.exe`, `Setup Bloodborne.exe`) with hardened Python detection (bypassing dummy WindowsApps stubs) and zero silent exits.
+* **Zero Bloat & Simple 1-Click Launch**: The Release ZIP includes a self-contained `Bloodborne.exe` (no Python or compiler needed) and `Play Bloodborne.exe` for instant launching.
 
 ---
 
@@ -74,11 +74,12 @@ C:\Games\Bloodborne\
 
 ## 🎮 How to Run
 
-1. Open the extracted `bbport-windows` folder and double-click **`Bloodborne.exe`**.
-2. On first start, the setup wizard will open automatically — select your game folder (the folder containing `eboot.bin`).
-3. Adjust your graphics, display resolution, controls, and patches if desired.
-4. Click **Play now** to start!
-5. Next time, you can double-click **`Play Bloodborne.exe`** to jump straight into the game without opening the launcher window.
+1. Open the extracted `bbport-windows` folder (do **not** put it in `C:\Program Files\` or a OneDrive-synced folder — `C:\Games\Bloodborne\bbport-windows` is ideal).
+2. Double-click **`Bloodborne.exe`**.
+   - *If Windows shows "Windows protected your PC"*: click **More info** → **Run anyway** (normal for unsigned community executables).
+3. On first start, the setup wizard will open automatically — select your game folder (the folder containing `eboot.bin`).
+4. Adjust your graphics, display resolution, controls, and patches if desired, then click **Play now**!
+5. **Re-opening Settings later**: After setup, `Bloodborne.exe` (and `Play Bloodborne.exe`) launches straight into the game. To open the Settings Launcher again, **hold `Shift` (or `Ctrl`)** while double-clicking `Bloodborne.exe` — or press **`Insert`** (keyboard) / **`L3 + R3`** (controller) while in-game.
 
 ---
 
@@ -132,11 +133,15 @@ bash packaging/windows/package.sh
 
 ## Troubleshooting & Feedback
 
+* **"bb-probe.exe not found"**:
+  * You downloaded the GitHub source code instead of the Release! Download **`bbport-windows.zip`** from the [Releases page](https://github.com/ImComy/LowEnd-PC-Bloodborne/releases/latest) instead of `<> Code` → `Download ZIP`.
+* **Missing DLL / `VCRUNTIME140.dll` error or crash on startup**:
+  * Install the official [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) and make sure your GPU drivers are updated.
 * **The game crashed with exit code 3 or 1**:
-  * Check `user\last_run.log` or the console output.
+  * Check `user\last_run.log` or the launcher **Logs** tab.
   * If on Vulkan 1.2 or Kepler/Maxwell hardware, ensure your NVIDIA driver is updated to the latest supported release (e.g., 475.14 for Kepler).
-* **"No eboot.bin found"**:
-  * Point the launcher directly to the root game folder that contains `eboot.bin`, `dvdroot_ps4`, and `sce_sys`.
+* **"No eboot.bin found" (or you have a `.pkg` file)**:
+  * The game must be extracted/decrypted (not an unextracted `.pkg`). You can extract your own base + v1.09 update `.pkg` files directly from the launcher's **Game** page, or point the launcher to the extracted folder containing `eboot.bin`, `dvdroot_ps4`, and `sce_sys`.
 * **Black screen or shader compilation delay**:
   * The first launch compiles game shaders (*Preparing shaders* in window title). Later boots are instant.
 * **Report an issue / feedback**:
