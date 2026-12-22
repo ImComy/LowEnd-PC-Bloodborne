@@ -4,7 +4,8 @@ Run your own decrypted copy of Bloodborne (CUSA03173, version 1.09) natively on 
 
 <div align="center">
 
-[![Download ZIP](https://img.shields.io/badge/Download_ZIP-Ready_to_Play_(Direct_Download)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ImComy/LowEnd-PC-Bloodborne/archive/refs/heads/windows.zip)
+[![Download Latest Release](https://img.shields.io/badge/Download_Windows_ZIP-Latest_Release_(Ready_to_Play)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ImComy/LowEnd-PC-Bloodborne/releases/latest/download/bbport-windows.zip)
+[![All Releases](https://img.shields.io/badge/View_Releases-Changelog_%26_Files-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ImComy/LowEnd-PC-Bloodborne/releases/latest)
 
 </div>
 
@@ -38,28 +39,30 @@ Upstream ports were coded strictly against **Vulkan 1.3**, relying heavily on mo
 
 ---
 
-## 📥 Download & Installation
+## 📥 Download & Installation (For Players)
 
-### Option 1: Direct ZIP Download (Recommended)
-1. **[👉 Click here to Download LowEnd-PC-Bloodborne (.zip) 👈](https://github.com/ImComy/LowEnd-PC-Bloodborne/archive/refs/heads/windows.zip)**
-   *(Or click the green **<> Code** button at the top of the GitHub page and select **Download ZIP**)*.
-2. Extract the downloaded ZIP archive into a permanent folder (e.g. `C:\Games\Bloodborne\BloodBorne-Port`).
+> [!CAUTION]
+> **Do NOT use the green `<> Code` → `Download ZIP` button!** That only downloads the raw source code without the compiled game engine (`bin\bb-probe.exe`), which will give you a `bb-probe.exe not found` error.
+> Always download **`bbport-windows.zip`** from **Releases** using the link below.
+
+### Step 1: Download the Ready-to-Play Release
+1. **[👉 Click here to download `bbport-windows.zip` (Latest Release) 👈](https://github.com/ImComy/LowEnd-PC-Bloodborne/releases/latest/download/bbport-windows.zip)**
+   *(Or go to the [Releases page](https://github.com/ImComy/LowEnd-PC-Bloodborne/releases/latest) and download **`bbport-windows.zip`** under **Assets**).*
+   - **No Python or compiler needed** — the launcher, `bb-probe.exe`, and all required DLLs are already bundled inside!
+2. Right-click `bbport-windows.zip` → **Extract All...** into a permanent folder (e.g. `C:\Games\Bloodborne\bbport-windows`).
    > [!WARNING]
-   > **Do not run the game from inside the zip file!** Always right-click the zip, choose **Extract All...**, and run the game from the extracted folder.
-3. Make sure you have your decrypted game dump of **Bloodborne (CUSA03173) updated to version 1.09**.
-
-### Option 2: Clone via Git
-```bash
-git clone -b windows https://github.com/ImComy/LowEnd-PC-Bloodborne.git
-```
+   > **Do not run the game from inside the zip file!** Always extract it completely first.
+3. Make sure you have your own decrypted game dump of **Bloodborne (CUSA03173) updated to version 1.09**.
 
 ```text
 C:\Games\Bloodborne\
-├── BloodBorne-Port\
-│   ├── Bloodborne.exe           ← Launcher (settings, mods, controls)
+├── bbport-windows\
+│   ├── Bloodborne.exe           ← Main Launcher (settings, mods, controls)
 │   ├── Play Bloodborne.exe      ← Instant game launcher (uses saved settings)
-│   ├── Setup Bloodborne.exe     ← Quick engine dependency checker
-│   └── bin\bb-probe.exe         ← Optimized game execution engine
+│   ├── _internal\               ← Bundled launcher runtime
+│   └── bin\
+│       ├── bb-probe.exe         ← Game execution engine (Vulkan 1.2+)
+│       └── *.dll                ← Bundled runtime libraries
 └── CUSA03173\                   ← Your dumped game folder
     ├── eboot.bin
     ├── dvdroot_ps4\
@@ -69,22 +72,25 @@ C:\Games\Bloodborne\
 
 ---
 
-## How to Run
+## 🎮 How to Run
 
-### Option A: The Full GUI Launcher (`Bloodborne.exe`)
-Double-click **`Bloodborne.exe`**.
-* On first start, the setup wizard will open automatically.
-* Select your game folder (the folder containing `eboot.bin`).
-* Adjust your graphics, display resolution, controls, and cheats.
-* Click **Play now** to start!
+1. Open the extracted `bbport-windows` folder and double-click **`Bloodborne.exe`**.
+2. On first start, the setup wizard will open automatically — select your game folder (the folder containing `eboot.bin`).
+3. Adjust your graphics, display resolution, controls, and patches if desired.
+4. Click **Play now** to start!
+5. Next time, you can double-click **`Play Bloodborne.exe`** to jump straight into the game without opening the launcher window.
 
-### Option B: Quick Play (`Play Bloodborne.exe`)
-Once configured, double-click **`Play Bloodborne.exe`** to launch directly into the game without opening the launcher window.
+---
 
-### Option C: Python Command Line
-If you prefer running via terminal:
-```powershell
-python run.py
+### Building from Source (Developers Only)
+If you want to compile the engine yourself instead of using the prebuilt Release:
+```bash
+git clone -b windows https://github.com/ImComy/LowEnd-PC-Bloodborne.git
+```
+Follow [`packaging/windows/README.md`](packaging/windows/README.md) using **MSYS2 CLANG64**, then run:
+```bash
+bash build.sh
+bash packaging/windows/package.sh
 ```
 
 ---
